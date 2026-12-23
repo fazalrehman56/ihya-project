@@ -1,0 +1,118 @@
+.auth .app-main,
+.welcome .app-main {
+  padding: 40px 24px 32px;
+  gap: 0;
+}
+.auth-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.auth-brand {
+  font-weight: 700;
+  font-size: 22px;
+  text-decoration: none;
+  color: var(--green);
+  line-height: 1.6;
+}
+.auth-brand [lang='ur'] {
+  line-height: 1.6;
+}
+.skip {
+  color: var(--muted);
+  text-decoration: none;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
+.welcome-art {
+  display: block;
+  width: calc(100% + 48px);
+  max-width: none;
+  margin: 14px -24px 0;
+  height: auto;
+}
+.welcome-copy {
+  padding-top: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.welcome-copy h1 {
+  font-size: 38px;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+}
+.welcome-copy p {
+  font-size: 17px;
+}
+.auth-title {
+  margin-top: 26px;
+  font-size: 32px;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+.auth-next {
+  margin-top: 8px;
+}
+.tabs {
+  margin: 20px -4px 0;
+  padding: 5px;
+  background: var(--line);
+  border-radius: 18px;
+  display: flex;
+}
+.tabs button {
+  flex: 1;
+  min-height: 46px;
+  border: 0;
+  border-radius: 14px;
+  font: 600 16px var(--font-body);
+  color: var(--green);
+  background: transparent;
+}
+.tabs button[aria-pressed='true'] {
+  background: #fff;
+}
+.auth-form {
+  flex: 1;
+  padding-top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.auth-form .bottom-actions {
+  margin: auto -4px 0;
+}
+.demo-box {
+  background: #fff;
+  border-radius: 24px;
+  padding: 16px 18px 8px;
+}
+.demo-box h2 {
+  font-size: 16px;
+}
+.demo-box ul {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+}
+.demo-row {
+  width: 100%;
+  min-height: 52px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 0;
+  padding: 8px 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+  background: none;
+  text-align: left;
+  font-weight: 600;
+  color: var(--green);
+}
+.demo-row:hover:not(:disabled) span:first-child {
+  text-decoration: underline;
+}

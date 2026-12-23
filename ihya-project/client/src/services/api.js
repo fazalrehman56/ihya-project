@@ -495,7 +495,7 @@ export async function redeemVoucher() {
 }
 
 /** The canteen marks a voucher as used. In the demo, the student taps "Used at the canteen". */
-export async function useVoucher(code) {
+export async function markVoucherUsed(code) {
   await pause();
   const state = load();
   const user = requireRole(state, 'student');

@@ -33,3 +33,12 @@
   color: var(--cream);
   background: #0a4a32;
 }
+.simple-btn-line {
+  border: 2px solid var(--green);
+  background: none;
+  color: var(--green);
+  font: 700 17px var(--font-body);
+}
+.simple-btn-line:hover {
+  color: var(--cream);
+}

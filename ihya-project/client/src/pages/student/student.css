@@ -1,0 +1,448 @@
+/* Student screens. Values follow design/student. */
+.small-15 {
+  font-size: 15px;
+}
+.small-13 {
+  font-size: 13px;
+}
+.center {
+  text-align: center;
+}
+.note {
+  margin: 6px 4px 0;
+}
+.card-h {
+  margin-bottom: 12px;
+}
+
+/* Home */
+.home-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+.who {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  background: none;
+  border: 0;
+  padding: 0;
+  text-align: left;
+  color: var(--green);
+  border-radius: 24px;
+}
+.who > span:last-child > span {
+  display: block;
+}
+.avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--lime);
+  font-weight: 700;
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.who-name {
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+.who:hover .who-name {
+  text-decoration: underline;
+}
+.voucher-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 18px 18px 14px;
+}
+.voucher-card .card-head {
+  align-self: stretch;
+}
+.voucher-card .card-head a {
+  min-height: 0;
+}
+.ring-value {
+  font-size: 46px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+.ring-sub {
+  margin-top: 4px;
+}
+.ring-cta {
+  margin-top: 6px;
+  font-weight: 600;
+  font-size: 15px;
+}
+.ring-on {
+  animation: stamp-in 300ms ease-out both;
+}
+.latest {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-decoration: none;
+  padding: 14px 18px;
+}
+.latest:hover {
+  color: var(--green);
+}
+.latest:hover .list-title {
+  text-decoration: underline;
+}
+.left-today {
+  margin: 4px 4px 0;
+}
+.notes {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.new-tag {
+  font-size: 13px;
+  font-weight: 600;
+  background: var(--soft-pink);
+  border-radius: 99px;
+  padding: 3px 10px;
+}
+.sheet-links {
+  margin: 14px 0 16px;
+  border-bottom: 1px solid var(--line);
+}
+.sheet-links .list-row {
+  font-weight: 600;
+  min-height: 52px;
+}
+
+/* Drop */
+.count-card {
+  padding: 26px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+  text-align: center;
+}
+.count-card h2 {
+  font-size: 22px;
+}
+.slots {
+  display: flex;
+  gap: 12px;
+}
+.slots svg {
+  max-width: 46px;
+  width: 100%;
+  height: auto;
+  transition: color 0.2s ease-out;
+}
+.slot-off {
+  opacity: 0.35;
+}
+.stepper {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+.stepper button {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  border: 0;
+  background: var(--app-bg);
+  color: var(--green);
+  font: 500 30px var(--font-body);
+}
+.stepper button:hover:not(:disabled) {
+  background: var(--line);
+}
+.stepper button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.stepper-n {
+  font-size: 76px;
+  font-weight: 600;
+  line-height: 1;
+  width: 64px;
+  text-align: center;
+}
+.left-strong {
+  color: var(--green);
+}
+.youll-get {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 20px;
+}
+.big-points {
+  font-size: 30px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.done {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0 8px;
+}
+.done-art {
+  max-width: 100%;
+  height: auto;
+}
+.done h2 {
+  font-size: 32px;
+  line-height: 1.12;
+  margin-top: 24px;
+}
+.done > p {
+  margin-top: 10px;
+  font-size: 17px;
+}
+.done > p.small {
+  font-size: 14px;
+}
+.id-chip {
+  background: #fff;
+  border-radius: 24px;
+  margin: 22px 0 12px;
+  padding: 14px 24px;
+  text-decoration: none;
+  color: var(--green);
+}
+.id-chip:hover b {
+  text-decoration: underline;
+}
+
+/* Lists */
+.list-card {
+  padding: 16px 18px 6px;
+}
+.list-card h2 {
+  margin-bottom: 10px;
+}
+
+/* Impact */
+.where-grid {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.legend {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 28px;
+  margin-top: 12px;
+  font-size: 15px;
+}
+.legend > div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.swatch {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  flex: none;
+}
+.legend-name {
+  flex: 1;
+}
+.bars {
+  display: flex;
+  gap: 10px;
+  align-items: flex-end;
+  margin-top: -4px;
+}
+.bar {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+.bar b {
+  font-size: 14px;
+}
+.bar-fill {
+  width: 100%;
+  border-radius: 10px;
+}
+.bar span {
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+/* Rewards */
+.coupon {
+  display: flex;
+  background: var(--green);
+  color: #fff;
+  border-radius: 24px;
+  overflow: hidden;
+}
+.coupon-main {
+  flex: 1;
+  padding: 20px;
+}
+.coupon-value {
+  font-size: 54px;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+.coupon-stub {
+  width: 104px;
+  border-left: 3px dashed var(--app-bg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+.coupon-stub b {
+  font-size: 26px;
+  line-height: 1.1;
+}
+.voucher-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 18px;
+}
+.voucher-row.is-active {
+  box-shadow: inset 0 0 0 2px var(--green);
+  border: 0;
+}
+.code-big {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+.voucher-state {
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--muted);
+}
+.voucher-state.is-active {
+  color: var(--green);
+  background: var(--soft-pink);
+  border-radius: 99px;
+  padding: 4px 12px;
+}
+.used-btn {
+  margin-top: 6px;
+  min-height: 44px;
+  padding: 0;
+  background: none;
+  border: 0;
+  font-weight: 600;
+  font-size: 15px;
+  text-decoration: underline;
+  color: var(--green);
+}
+.draw {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 18px;
+}
+.draw-n {
+  text-align: center;
+}
+.draw-n b {
+  font-size: 28px;
+  line-height: 1;
+}
+.board-card {
+  padding: 16px 18px 8px;
+}
+.board-head {
+  margin-bottom: 10px;
+}
+.board-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 15px;
+}
+.board-line {
+  height: 12px;
+  border-radius: 6px;
+  margin: 4px 0 11px;
+  transition: width 0.4s ease-out;
+}
+
+/* Tracking */
+.track-hero {
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.track-bag {
+  flex: none;
+}
+.track-title {
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1.12;
+}
+.track-sub {
+  margin-top: 6px;
+}
+.trail {
+  list-style: none;
+  margin: 0;
+  padding: 22px 20px 0;
+}
+.trail-step {
+  position: relative;
+  display: flex;
+  gap: 16px;
+  padding-bottom: 24px;
+}
+.trail-step svg {
+  flex: none;
+}
+.trail-line {
+  position: absolute;
+  left: 16px;
+  top: 44px;
+  bottom: -14px;
+  width: 3px;
+}
+.trail-text {
+  padding-top: 6px;
+}
+.trail-label {
+  font-weight: 600;
+  font-size: 18px;
+  color: var(--muted);
+}
+.is-done .trail-label {
+  color: var(--green);
+}
+.strong-link {
+  font-weight: 700;
+  color: var(--green);
+}
+.track-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
