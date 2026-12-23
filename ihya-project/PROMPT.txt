@@ -1,0 +1,33 @@
+Read IHYA_SPEC.md, DESIGN.md and everything in the design folder before doing anything.
+
+Build a working DEMO of the full website first. No backend, database or .env yet. It must look and behave like the real product.
+
+Stack: React with Vite and React Router, plain JavaScript, in a client folder. No TypeScript.
+
+Screens: build every screen in the design folder. Match the PNG and HTML files closely and don't redesign them. Every button and link must work, with no dead ends.
+
+Demo data:
+- Put all data logic in one file, client/src/services/api.js, with async functions such as signIn, createDrop, collectBatch, acceptBatch and redeemVoucher. Screens only call these functions, so we can swap in a real backend later without changing the screens.
+- Save data in localStorage. Start with realistic seed data that matches the numbers in the designs.
+- Follow every rule in the spec: 10 points a bottle, 5 bottles a day, pending then confirmed points, status order, rejected bags, vouchers.
+- The roles must be connected. If a student drops bottles, the collector sees them. When the recycler accepts the bag, the student's points are confirmed. Update other open tabs automatically.
+- Totals come from the data, not hardcoded text.
+
+Sign in:
+- Sign up creates a student and opens Home. Tell people not to use a real password, and don't store passwords.
+- One sign in page for everyone. Ready demo accounts for student, collector, recycler and admin open the right page for each role.
+- Add a small "Demo accounts" list on the sign in page and a "Reset demo" button on the admin page.
+
+Make it feel real: short loading states, clear success and error messages, form checks, real drop IDs and dates, and QR codes that open the drop page for that bin. Keep the small "Demo data" labels from the designs.
+
+On desktop, the student, collector and recycler screens should sit neatly in the centre, not stretch.
+
+Work in steps and stop after each for my approval:
+1. Short plan only. Change no files.
+2. Project setup and homepage
+3. Sign in and student screens
+4. Collector and recycler screens
+5. Admin screen, QR codes and full test
+After each step run the build, check 390px and 1280px against the PNG files, fix problems, commit, and tell me how to run and test it.
+
+I know React and JavaScript. Explain in simple Roman Urdu. Keep code and website text in English.
