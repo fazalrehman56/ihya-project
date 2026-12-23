@@ -8,6 +8,7 @@ export const RULES = {
   dailyBottleLimit: 5,
   gramsPerBottle: 20,
   kgPerBag: 5, // used for the "bags of 5 kg" figure on the homepage
+  binCapacityBottles: 140, // roughly how many bottles fill one bin
   luckyDrawPrize: 'A Demo Brand gift box',
   timeZone: 'Asia/Karachi',
 };

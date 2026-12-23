@@ -97,6 +97,7 @@ export default function StudentHome() {
                 </div>
                 <div className="muted small">
                   {d.latestDrop.binName}, {relativeDay(d.latestDrop.createdAt)}
+                  {d.latestDrop.pointsStatus === 'cancelled' ? `. ${d.latestDrop.points} points cancelled` : ''}
                 </div>
               </div>
               <StatusPill status={d.latestDrop.status} label={d.latestDrop.statusLabel} />

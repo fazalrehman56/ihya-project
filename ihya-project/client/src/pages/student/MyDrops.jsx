@@ -50,6 +50,7 @@ function DropGroup({ title, drops }) {
             <span className="muted small">
               {formatDate(x.createdAt)}, {x.points} points{x.pointsStatus === 'cancelled' ? ' cancelled' : ''}
             </span>
+            {x.status === 'rejected' && <span className="small reason">Reason: {x.rejectReason}</span>}
           </span>
           <StatusPill status={x.status} label={x.statusLabel} />
         </Link>

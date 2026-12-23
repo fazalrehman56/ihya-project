@@ -2,6 +2,8 @@ import { Route, Routes } from 'react-router-dom';
 import Sprites from './components/art/Sprites.jsx';
 import ScrollToTop from './components/ScrollToTop.jsx';
 import RequireRole from './components/RequireRole.jsx';
+import StudentToasts from './components/app/StudentToasts.jsx';
+import useSession from './hooks/useSession.js';
 import HomePage from './pages/home/HomePage.jsx';
 import Welcome from './pages/auth/Welcome.jsx';
 import SignIn from './pages/auth/SignIn.jsx';
@@ -13,36 +15,47 @@ import MyDrops from './pages/student/MyDrops.jsx';
 import RewardsPage from './pages/student/RewardsPage.jsx';
 import TrackPage from './pages/student/TrackPage.jsx';
 import TrackSearch from './pages/student/TrackSearch.jsx';
+import CollectorPickups from './pages/team/CollectorPickups.jsx';
+import CollectorWeigh from './pages/team/CollectorWeigh.jsx';
+import RecyclerBags from './pages/team/RecyclerBags.jsx';
+import RecyclerCheck from './pages/team/RecyclerCheck.jsx';
 import ComingSoon from './pages/ComingSoon.jsx';
 import NotFound from './pages/NotFound.jsx';
 
-const student = (page) => <RequireRole role="student">{page}</RequireRole>;
+const only = (role, page) => <RequireRole role={role}>{page}</RequireRole>;
 
 export default function App() {
+  const user = useSession();
   return (
     <>
       <Sprites />
       <ScrollToTop />
+      {/* Live updates for a signed-in student, on every page */}
+      {user?.role === 'student' && <StudentToasts key={user.id} />}
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/welcome" element={<Welcome />} />
         <Route path="/signin" element={<SignIn />} />
 
-        <Route path="/app" element={student(<StudentHome />)} />
-        <Route path="/app/impact" element={student(<ImpactPage />)} />
-        <Route path="/app/drops" element={student(<MyDrops />)} />
-        <Route path="/app/rewards" element={student(<RewardsPage />)} />
-        <Route path="/drop" element={student(<ChooseBin />)} />
-        <Route path="/drop/:binId" element={student(<DropPage />)} />
+        <Route path="/app" element={only('student', <StudentHome />)} />
+        <Route path="/app/impact" element={only('student', <ImpactPage />)} />
+        <Route path="/app/drops" element={only('student', <MyDrops />)} />
+        <Route path="/app/rewards" element={only('student', <RewardsPage />)} />
+        <Route path="/drop" element={only('student', <ChooseBin />)} />
+        <Route path="/drop/:binId" element={only('student', <DropPage />)} />
+
+        <Route path="/collector" element={only('collector', <CollectorPickups />)} />
+        <Route path="/collector/bin/:binId" element={only('collector', <CollectorWeigh />)} />
+
+        <Route path="/recycler" element={only('recycler', <RecyclerBags />)} />
+        <Route path="/recycler/bag/:batchId" element={only('recycler', <RecyclerCheck />)} />
 
         {/* Public, no sign in */}
         <Route path="/track" element={<TrackSearch />} />
         <Route path="/track/:id" element={<TrackPage />} />
 
-        {/* Built in the next steps */}
-        <Route path="/collector/*" element={<RequireRole role="collector"><ComingSoon /></RequireRole>} />
-        <Route path="/recycler/*" element={<RequireRole role="recycler"><ComingSoon /></RequireRole>} />
-        <Route path="/admin/*" element={<RequireRole role="admin"><ComingSoon /></RequireRole>} />
+        {/* Built in the next step */}
+        <Route path="/admin/*" element={only('admin', <ComingSoon />)} />
         <Route path="*" element={<NotFound />} />
       </Routes>
     </>

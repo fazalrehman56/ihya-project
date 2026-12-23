@@ -446,3 +446,7 @@
   flex-direction: column;
   gap: 16px;
 }
+.reason {
+  display: block;
+  font-weight: 600;
+}

@@ -54,7 +54,7 @@ export default function TrackPage() {
       {trail.loading && <Loading blocks={[144, 360]} label="Loading the trail" />}
       {t && (
         <>
-          <div className="card card-lime track-hero">
+          <div className={`card track-hero ${t.status === 'rejected' ? 'card-rejected' : 'card-lime'}`}>
             <svg aria-hidden="true" width="92" height="104" viewBox="0 0 130 146" className="track-bag">
               <use href="#bag" />
             </svg>

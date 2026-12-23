@@ -229,6 +229,12 @@ function nextId(state, kind) {
   return prefix + String(state.counters[kind]).padStart(4, '0');
 }
 
+function openNewBatch(state, binId) {
+  const batch = { id: nextId(state, 'batch'), binId, status: 'deposited', openedAt: Date.now(), collectedKg: null, acceptedKg: null, rejectedKg: null, rejectReason: null };
+  state.batches.push(batch);
+  return batch;
+}
+
 function voucherCode(state) {
   const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
   let code;
@@ -285,7 +291,9 @@ function monthStats(state) {
   const bags = { processed: historyBags, accepted: 0, collected: 0, deposited: 0, rejected: 0 };
   for (const b of state.batches) {
     const collected = logAt(state, b.id, 'collected');
-    if (b.status === 'deposited' || inMonth(collected?.at)) bags[b.status] += 1;
+    // An empty bag that is waiting in a bin is not counted.
+    const waiting = b.status === 'deposited' && bottlesIn(state, b.id) > 0;
+    if (waiting || inMonth(collected?.at)) bags[b.status] += 1;
     if (collected && inMonth(collected.at)) kgTenths += Math.round(b.collectedKg * 10);
     const processed = logAt(state, b.id, 'processed');
     if (processed && inMonth(processed.at)) recycledTenths += Math.round(b.acceptedKg * 10);
@@ -388,12 +396,8 @@ export async function createDrop({ binId, bottles }) {
   if (left <= 0) throw new ApiError(`You have dropped ${RULES.dailyBottleLimit} bottles today. That is the daily limit. Come back tomorrow.`, 'LIMIT');
   if (n > left) throw new ApiError(`You can drop only ${left} more bottle${left === 1 ? '' : 's'} today.`, 'LIMIT');
 
-  // Each bin has one open bag. If it was just collected, start a new one.
-  let batch = openBatch(state, bin.id);
-  if (!batch) {
-    batch = { id: nextId(state, 'batch'), binId: bin.id, status: 'deposited', openedAt: Date.now(), collectedKg: null, acceptedKg: null, rejectedKg: null, rejectReason: null };
-    state.batches.push(batch);
-  }
+  // Each bin has one open bag. Normally it already exists; start one if not.
+  const batch = openBatch(state, bin.id) || openNewBatch(state, bin.id);
   const drop = {
     id: nextId(state, 'drop'),
     userId: user.id,
@@ -618,8 +622,10 @@ export async function collectBatch({ batchId, kg }) {
   batch.status = 'collected';
   batch.collectedKg = weight;
   state.logs.push({ batchId: batch.id, status: 'collected', by: user.id, note: `Bag weighs ${weight} kg`, at: Date.now() });
-  save(state); // the next drop in this bin opens a new bag
-  return { batchId: batch.id, binName: binName(state, batch.binId), kg: weight, bottles };
+  // The bin gets a new, empty bag with a new ID straight away.
+  const fresh = openNewBatch(state, batch.binId);
+  save(state);
+  return { batchId: batch.id, binName: binName(state, batch.binId), kg: weight, bottles, expectedKg: expectedKg(bottles), newBatchId: fresh.id };
 }
 
 // ---------------------------------------------------------------------------
