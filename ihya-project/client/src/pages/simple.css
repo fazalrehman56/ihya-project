@@ -1,0 +1,35 @@
+.simple {
+  min-height: 100vh;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 64px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 16px;
+}
+.simple h1 {
+  font-family: var(--font-head);
+  font-size: 44px;
+  line-height: 1.05;
+}
+.simple-tag {
+  font-size: 15px;
+  font-weight: 600;
+}
+.simple-btn {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  min-height: 52px;
+  padding: 0 28px;
+  border-radius: 99px;
+  background: var(--green);
+  color: var(--cream);
+  font-weight: 700;
+  text-decoration: none;
+}
+.simple-btn:hover {
+  color: var(--cream);
+  background: #0a4a32;
+}
