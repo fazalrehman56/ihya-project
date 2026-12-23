@@ -42,3 +42,11 @@
 .simple-btn-line:hover {
   color: var(--cream);
 }
+.simple-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.simple-actions .simple-btn {
+  align-self: auto;
+}

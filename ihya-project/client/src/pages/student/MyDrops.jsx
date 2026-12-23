@@ -4,8 +4,10 @@ import useApiData from '../../hooks/useApiData.js';
 import { getMyDrops } from '../../services/api.js';
 import './student.css';
 import { dayKey, formatDate, mondayOf } from '../../services/time.js';
+import usePageTitle from '../../hooks/usePageTitle.js';
 
 export default function MyDrops() {
+  usePageTitle("My drops: IHYA");
   const res = useApiData(getMyDrops);
   const d = res.data;
   const monday = mondayOf(dayKey());

@@ -5,10 +5,12 @@ import useApiData from '../../hooks/useApiData.js';
 import { REJECT_REASONS, acceptBatch, getBag, rejectBatch } from '../../services/api.js';
 import { DoneScreen, WeightStepper } from './TeamParts.jsx';
 import './team.css';
+import usePageTitle from '../../hooks/usePageTitle.js';
 
 const OTHER = 'Something else';
 
 export default function RecyclerCheck() {
+  usePageTitle("Check the bag: IHYA");
   const { batchId } = useParams();
   const res = useApiData(() => getBag(batchId), [batchId]);
   const [step, setStep] = useState('check'); // check, why, accepted, rejected

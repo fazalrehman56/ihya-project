@@ -4,8 +4,10 @@ import useApiData from '../../hooks/useApiData.js';
 import { RULES, getPickups } from '../../services/api.js';
 import { TeamHeader } from './TeamParts.jsx';
 import './team.css';
+import usePageTitle from '../../hooks/usePageTitle.js';
 
 export default function CollectorPickups() {
+  usePageTitle("Today's pickups: IHYA");
   const res = useApiData(getPickups);
   const d = res.data;
   const firstFull = d?.bins.find((b) => b.bottles > 0)?.binId;

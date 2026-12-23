@@ -8,8 +8,10 @@ import useApiData from '../../hooks/useApiData.js';
 import { getNotifications, getStudentHome, markNotificationsSeen, signOut } from '../../services/api.js';
 import { formatDateTime, relativeDay } from '../../services/time.js';
 import './student.css';
+import usePageTitle from '../../hooks/usePageTitle.js';
 
 export default function StudentHome() {
+  usePageTitle("Home: IHYA");
   const home = useApiData(getStudentHome);
   const notes = useApiData(getNotifications);
   const [panel, setPanel] = useState(null); // 'notes' or 'account'
@@ -33,6 +35,7 @@ export default function StudentHome() {
       {home.error && <ErrorCard error={home.error} onRetry={home.reload} />}
       {d && (
         <>
+          <h1 className="visually-hidden">Your points</h1>
           <div className="home-head">
             <button type="button" className="who" onClick={() => setPanel('account')} aria-label="Your account">
               <span className="avatar" aria-hidden="true">

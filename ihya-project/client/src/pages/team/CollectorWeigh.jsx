@@ -5,11 +5,13 @@ import useApiData from '../../hooks/useApiData.js';
 import { collectBatch, getPickup } from '../../services/api.js';
 import { DoneScreen, WeightStepper } from './TeamParts.jsx';
 import './team.css';
+import usePageTitle from '../../hooks/usePageTitle.js';
 
 // A warning shows when the weight is more than 50% away from 20 g a bottle.
 const WARN_SHARE = 0.5;
 
 export default function CollectorWeigh() {
+  usePageTitle("Weigh the bag: IHYA");
   const { binId } = useParams();
   const res = useApiData(() => getPickup(binId), [binId]);
   const [kg, setKg] = useState(null);
@@ -64,7 +66,7 @@ export default function CollectorWeigh() {
 
   return (
     <AppScreen>
-      <TopBar back="/collector" title={d?.binName || 'Pickup'} sub={d?.batchId ? `Bag ${d.batchId}` : 'Loading'} />
+      <TopBar back="/collector" title={d?.binName || 'Pickup'} sub={d?.batchId ? `Bag ${d.batchId}` : res.loading ? 'Loading' : undefined} />
       {res.loading && <Loading blocks={[214, 170]} />}
       {res.error && <ErrorCard error={res.error} onRetry={res.reload} />}
       {d && d.bottles === 0 && (

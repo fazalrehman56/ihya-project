@@ -4,6 +4,7 @@ import useApiData from '../../hooks/useApiData.js';
 import { STATUS_LABELS, getMyImpact } from '../../services/api.js';
 import './student.css';
 import { formatDate } from '../../services/time.js';
+import usePageTitle from '../../hooks/usePageTitle.js';
 
 // Colours and order of the bottle grid, as in the design.
 const GROUPS = [
@@ -17,6 +18,7 @@ const MAX_ICONS = 48;
 const BAR_MAX = 78;
 
 export default function ImpactPage() {
+  usePageTitle("My impact: IHYA");
   const impact = useApiData(getMyImpact);
   const d = impact.data;
   return (

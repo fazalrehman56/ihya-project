@@ -6,8 +6,10 @@ import useApiData from '../../hooks/useApiData.js';
 import { getBagsToCheck, markProcessed } from '../../services/api.js';
 import { TeamHeader } from './TeamParts.jsx';
 import './team.css';
+import usePageTitle from '../../hooks/usePageTitle.js';
 
 export default function RecyclerBags() {
+  usePageTitle("Bags to check: IHYA");
   const res = useApiData(getBagsToCheck);
   const [confirming, setConfirming] = useState(null); // the bag to mark recycled
   const [busy, setBusy] = useState(false);

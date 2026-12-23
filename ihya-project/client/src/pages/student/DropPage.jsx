@@ -4,8 +4,10 @@ import { AppScreen, ErrorCard, Loading, Notice, TopBar } from '../../components/
 import useApiData from '../../hooks/useApiData.js';
 import { RULES, createDrop, getBin, getDropAllowance } from '../../services/api.js';
 import './student.css';
+import usePageTitle from '../../hooks/usePageTitle.js';
 
 export default function DropPage() {
+  usePageTitle("Drop bottles: IHYA");
   const { binId } = useParams();
   const info = useApiData(async () => {
     const [bin, allowance] = await Promise.all([getBin(binId), getDropAllowance()]);

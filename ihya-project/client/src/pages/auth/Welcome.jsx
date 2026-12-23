@@ -2,6 +2,7 @@ import { Link, Navigate } from 'react-router-dom';
 import { AppScreen } from '../../components/app/AppShell.jsx';
 import useSession from '../../hooks/useSession.js';
 import './auth.css';
+import usePageTitle from '../../hooks/usePageTitle.js';
 
 // 20 small bottles around the big one. Every fourth is dark green.
 const RING = Array.from({ length: 20 }, (_, i) => {
@@ -11,6 +12,7 @@ const RING = Array.from({ length: 20 }, (_, i) => {
 });
 
 export default function Welcome() {
+  usePageTitle("Welcome: IHYA");
   const user = useSession();
   if (user) return <Navigate to={user.home} replace />;
   return (

@@ -7,8 +7,8 @@
 // Every rule from the spec is enforced here, not in the screens:
 // points per bottle, the daily limit, pending -> confirmed points, status
 // order, rejected bags and vouchers.
-import { DEFAULT_ASSUMPTIONS, RULES, projectMonth } from '../config/business.js';
-import { BINS, DEMO_ACCOUNTS, DEPARTMENTS, MONTH_DAYS, buildSeed } from './seed.js';
+import { ASSUMPTION_FIELDS, DEFAULT_ASSUMPTIONS, RULES, projectMonth, readAmount } from '../config/business.js';
+import { DEMO_ACCOUNTS, DEPARTMENTS, MONTH_DAYS, buildSeed } from './seed.js';
 import { addDays, dayKey, formatMonth, mondayOf } from './time.js';
 
 const STORE_KEY = 'ihya-demo-v1';
@@ -110,22 +110,13 @@ function publicUser(u) {
   return u && { id: u.id, name: u.name, email: u.email, role: u.role, department: u.department, home: homeFor(u.role) };
 }
 
-/** The signed-in user in this tab, or null. */
-export async function getSession() {
-  return publicUser(sessionUser(load()));
-}
-
-/** Same as getSession, but without the pause. For route guards. */
+/** The signed-in user in this tab, or null. Used by route guards. */
 export function getSessionNow() {
   return publicUser(sessionUser(load()));
 }
 
 export async function getDemoAccounts() {
   return DEMO_ACCOUNTS;
-}
-
-export async function getDepartments() {
-  return DEPARTMENTS;
 }
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -278,13 +269,13 @@ function monthStats(state) {
   }
 
   const students = new Set();
-  let pointsGiven = 0;
+  let pointsGiven = 0; // confirmed points only: pending points are not given yet
   for (const d of state.drops) {
     const w = weekOf(dayKey(d.createdAt));
     if (w < 0) continue;
     weeks[w] += d.bottles;
     if (w === 3 && deptIndex[d.userId] >= 0) lastWeekByDept[deptIndex[d.userId]] += d.bottles;
-    if (d.pointsStatus !== 'cancelled') pointsGiven += d.points;
+    if (d.pointsStatus === 'confirmed') pointsGiven += d.points;
     students.add(d.userId);
   }
 
@@ -308,6 +299,7 @@ function monthStats(state) {
     kgCollected: kgTenths / 10,
     kgRecycled: recycledTenths / 10,
     activeStudents: students.size + state.history.extraActiveStudents,
+    // Older bottles are kept as daily totals. Their bags were all recycled, so their points are confirmed.
     pointsGiven: pointsGiven + historyBottles * RULES.pointsPerBottle,
     pointsUsed: vouchersUsed * RULES.pointsPerVoucher,
     weeks: weeks.map((n, i) => ({ label: `Week ${i + 1}`, bottles: n })),
@@ -746,7 +738,7 @@ export async function getAdminStats() {
     const open = openBatch(state, b.id);
     return { ...b, bottlesNow: open ? bottlesIn(state, open.id) : 0 };
   });
-  return { ...stats, bins, assumptions: state.assumptions };
+  return { ...stats, bins, assumptions: state.assumptions, seededAt: state.seededAt };
 }
 
 /** Saves the calculator numbers. Returns the new projection. */
@@ -754,20 +746,15 @@ export async function saveAssumptions(values) {
   const state = load();
   requireRole(state, 'admin');
   const clean = {};
-  for (const key of Object.keys(DEFAULT_ASSUMPTIONS)) {
-    const n = Number(values[key]);
-    clean[key] = Number.isFinite(n) && n >= 0 ? n : DEFAULT_ASSUMPTIONS[key];
+  for (const { key, max } of ASSUMPTION_FIELDS) {
+    clean[key] = values[key] === undefined ? DEFAULT_ASSUMPTIONS[key] : readAmount(values[key], max).value;
   }
   state.assumptions = clean;
   save(state);
   return { assumptions: clean, projection: projectMonth(clean) };
 }
 
-export function getProjection(assumptions) {
-  return projectMonth(assumptions);
-}
-
-/** Clears every change and loads the starting demo data again. */
+/** Clears every change and loads the starting demo data again, in every open tab. */
 export async function resetDemo() {
   await pause(500, 800);
   const state = load();
@@ -806,5 +793,3 @@ export async function sendMessage({ name, email, message }) {
 export function dropLinkFor(binId) {
   return `${window.location.origin}/drop/${encodeURIComponent(binId)}`;
 }
-
-export { BINS };

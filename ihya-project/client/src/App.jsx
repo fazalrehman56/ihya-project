@@ -19,7 +19,8 @@ import CollectorPickups from './pages/team/CollectorPickups.jsx';
 import CollectorWeigh from './pages/team/CollectorWeigh.jsx';
 import RecyclerBags from './pages/team/RecyclerBags.jsx';
 import RecyclerCheck from './pages/team/RecyclerCheck.jsx';
-import ComingSoon from './pages/ComingSoon.jsx';
+import AdminPage from './pages/admin/AdminPage.jsx';
+import PrintQr from './pages/admin/PrintQr.jsx';
 import NotFound from './pages/NotFound.jsx';
 
 const only = (role, page) => <RequireRole role={role}>{page}</RequireRole>;
@@ -54,8 +55,8 @@ export default function App() {
         <Route path="/track" element={<TrackSearch />} />
         <Route path="/track/:id" element={<TrackPage />} />
 
-        {/* Built in the next step */}
-        <Route path="/admin/*" element={only('admin', <ComingSoon />)} />
+        <Route path="/admin" element={only('admin', <AdminPage />)} />
+        <Route path="/admin/qr/:binId" element={only('admin', <PrintQr />)} />
         <Route path="*" element={<NotFound />} />
       </Routes>
     </>

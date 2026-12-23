@@ -4,10 +4,12 @@ import { ChevronIcon } from '../../components/app/Icons.jsx';
 import useApiData from '../../hooks/useApiData.js';
 import { getBins } from '../../services/api.js';
 import './student.css';
+import usePageTitle from '../../hooks/usePageTitle.js';
 
 // The scan button opens this page. A real phone would scan the QR code on the bin;
 // in the demo you choose the bin instead. Each bin's QR code links to /drop/<bin id>.
 export default function ChooseBin() {
+  usePageTitle("Choose a bin: IHYA");
   const bins = useApiData(getBins);
   return (
     <AppScreen nav>

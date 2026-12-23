@@ -4,8 +4,10 @@ import useApiData from '../../hooks/useApiData.js';
 import { getRewards, redeemVoucher, markVoucherUsed } from '../../services/api.js';
 import './student.css';
 import { formatDate } from '../../services/time.js';
+import usePageTitle from '../../hooks/usePageTitle.js';
 
 export default function RewardsPage() {
+  usePageTitle("Rewards: IHYA");
   const res = useApiData(getRewards);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState(null); // { kind, text }

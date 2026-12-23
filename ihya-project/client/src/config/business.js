@@ -21,6 +21,29 @@ export const DEFAULT_ASSUMPTIONS = {
   petPricePerKg: 80,
 };
 
+// The calculator fields, with a sensible top limit so huge numbers cannot break the page.
+export const ASSUMPTION_FIELDS = [
+  { key: 'brandSponsorRs', label: 'Brand sponsor (Rs)', max: 10000000 },
+  { key: 'universityFeeRs', label: 'University fee (Rs)', max: 10000000 },
+  { key: 'bottlesPerMonth', label: 'Bottles a month', max: 1000000 },
+  { key: 'petPricePerKg', label: 'PET price (Rs per kg)', max: 1000 },
+];
+
+/**
+ * Turns what someone typed into a safe number.
+ * Empty counts as 0, negative becomes 0, too large becomes the limit.
+ * Returns the number and, if it was changed, a short note to show.
+ */
+export function readAmount(raw, max) {
+  const text = String(raw ?? '').trim();
+  if (text === '') return { value: 0, note: 'Empty counts as 0.' };
+  const n = Number(text);
+  if (!Number.isFinite(n)) return { value: max, note: `Use ${fmt(max)} or less.` };
+  if (n < 0) return { value: 0, note: 'Use 0 or more. Counted as 0.' };
+  if (n > max) return { value: max, note: `Use ${fmt(max)} or less. Counted as ${fmt(max)}.` };
+  return { value: n, note: null };
+}
+
 // Fixed monthly costs (Rs).
 export const FIXED_COSTS = {
   appAndTeam: 30000,

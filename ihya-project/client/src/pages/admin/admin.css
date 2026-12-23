@@ -1,0 +1,325 @@
+/* Admin overview. Values follow design/admin. Wider than the phone column. */
+.admin {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 28px 20px 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.admin-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 12px;
+}
+.admin-logo {
+  font-weight: 700;
+  font-size: 20px;
+  color: var(--green);
+  text-decoration: none;
+  display: inline-block;
+}
+.admin-logo [lang='ur'] {
+  line-height: 1.4;
+}
+.admin-head h1 {
+  font-size: 38px;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  margin-top: 6px;
+}
+.admin-head-side {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.admin-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 14px;
+}
+.admin-stat {
+  background: #fff;
+  border-radius: 24px;
+  padding: 20px 22px;
+  min-width: 0;
+}
+.admin-stat.card-lime {
+  background: var(--soft-lime);
+}
+.admin-stat-n {
+  font-size: 38px;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+}
+.admin-stat-l {
+  font-size: 15px;
+}
+
+.admin-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+  gap: 16px;
+}
+.admin-row-top {
+  align-items: start;
+}
+.admin-side {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+.admin-card {
+  background: #fff;
+  border-radius: 24px;
+  padding: 24px;
+  min-width: 0;
+}
+.admin-card h2 {
+  font-size: 20px;
+  margin-bottom: 14px;
+}
+
+/* Weekly bars */
+.week-bars {
+  display: flex;
+  gap: 16px;
+  align-items: flex-end;
+  min-height: 210px;
+}
+.week {
+  flex: 1;
+  text-align: center;
+  min-width: 0;
+}
+.week-bar {
+  border-radius: 14px;
+  background: var(--lime);
+  margin: 6px 0;
+}
+.week-bar.is-now {
+  background: var(--green);
+}
+.week span {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+/* Bags */
+.bag-grid {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.bag-legend {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  font-size: 15px;
+}
+.bag-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.legend-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  flex: none;
+}
+.legend-dot.is-outline {
+  box-shadow: inset 0 0 0 2px var(--green);
+}
+
+/* Money */
+.admin-card h2#money-h {
+  margin-bottom: 2px;
+}
+.money-tag {
+  margin-bottom: 14px;
+}
+.net-card {
+  background: var(--green);
+  color: #fff;
+  border-radius: 20px;
+  padding: 20px 22px;
+}
+.net-n {
+  font-size: 50px;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+}
+.money-bars {
+  display: grid;
+  grid-template-columns: 90px minmax(0, 1fr) auto;
+  gap: 10px 14px;
+  align-items: center;
+  margin: 20px 0 14px;
+}
+.money-track {
+  background: var(--app-bg);
+  border-radius: 8px;
+}
+.money-fill {
+  height: 24px;
+  border-radius: 8px;
+  background: var(--lime);
+  transition: width 0.2s ease-out;
+}
+.money-fill.is-out {
+  background: #7e9a2b;
+}
+.money-help {
+  margin-bottom: 8px;
+}
+.money-field {
+  padding: 7px 0;
+}
+.money-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+.money-input {
+  width: 124px;
+  flex: none;
+  min-height: 46px;
+  border: 1.5px solid var(--input-line);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--green);
+  padding: 0 16px;
+  font: 17px var(--font-body);
+  text-align: right;
+}
+.money-input:focus {
+  border-color: var(--green);
+  box-shadow: 0 0 0 1px var(--green);
+}
+.money-input[aria-invalid='true'] {
+  border-color: var(--green);
+  border-style: dashed;
+}
+.money-note {
+  margin-top: 6px;
+  font-size: 14px;
+  text-align: right;
+}
+.money-reset {
+  margin-left: auto;
+}
+.money-table {
+  margin-top: 10px;
+  border-top: 1px solid var(--line);
+}
+.money-table summary {
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  font-weight: 600;
+  cursor: pointer;
+}
+.money-table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+.money-table th,
+.money-table td {
+  padding: 6px 0;
+  border-top: 1px solid var(--line);
+  text-align: left;
+  font-weight: 400;
+}
+.money-table td {
+  text-align: right;
+}
+.money-group th {
+  font-weight: 600;
+  padding-top: 14px;
+  border-top: 0;
+}
+.money-total th,
+.money-total td {
+  font-weight: 700;
+}
+
+/* Bins */
+.bins-card {
+  padding-bottom: 12px;
+}
+.bin-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.bin-list li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+.bin-text {
+  flex: 1;
+  min-width: 0;
+}
+.bin-name {
+  font-weight: 600;
+}
+.qr-btn {
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 14px;
+  background: var(--soft-lime);
+  color: var(--green);
+  font-weight: 600;
+  font-size: 15px;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+}
+.qr-btn:hover {
+  background: #dce8bb;
+  color: var(--green);
+}
+.reset-text {
+  margin: -4px 0 14px;
+}
+.reset-msg {
+  margin-top: 12px;
+}
+
+@media (max-width: 600px) {
+  .admin-head h1 {
+    font-size: 34px;
+  }
+  .admin-card {
+    padding: 22px 20px;
+  }
+  .week-bars {
+    gap: 12px;
+  }
+  .net-n {
+    font-size: 44px;
+  }
+}
+
+/* The admin page is full width, so it keeps the light page colour on desktop too. */
+.app-bg.admin-bg {
+  background: var(--app-bg);
+}

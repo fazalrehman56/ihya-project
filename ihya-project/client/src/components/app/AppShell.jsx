@@ -81,7 +81,8 @@ export function ErrorCard({ error, onRetry }) {
     <div className="card error-card" role="alert">
       <h2>Something went wrong</h2>
       <p>{error?.message || 'Please try again.'}</p>
-      {onRetry && (
+      {/* Trying again cannot fix a wrong ID, so there is no retry button for "not found". */}
+      {onRetry && error?.code !== 'NOT_FOUND' && (
         <button type="button" className="a-btn a-btn-quiet" onClick={onRetry}>
           Try again
         </button>
