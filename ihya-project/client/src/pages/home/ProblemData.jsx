@@ -1,69 +1,73 @@
-// Real, sourced numbers. Copied exactly from the design. Not demo data.
-import { HundredBottles, Seabird, Turtle, Whale } from '../../components/art/HomeArt.jsx';
+import Count from './Count.jsx';
 
+// Real, sourced numbers. Not demo data.
 const FATES = [
-  { n: 50, color: '#FBF7EE', title: 'Buried', text: 'Sent to landfill' },
-  { n: 22, color: '#A5F3F5', title: 'Lost', text: 'Dumped, burned in the open, or left in nature and water' },
-  { n: 19, color: '#A9C4B8', title: 'Burned', text: 'Sent to incinerators' },
-  { n: 9, color: '#D3DC6B', title: 'Recycled', text: 'Actually made into something new' },
+  { n: 50, key: 'buried', title: 'Buried', text: 'Sent to landfill' },
+  { n: 22, key: 'lost', title: 'Lost', text: 'Dumped, burned in the open, or left in nature and water' },
+  { n: 19, key: 'burned', title: 'Burned', text: 'Sent to incinerators' },
+  { n: 9, key: 'recycled', title: 'Recycled', text: 'Made into something new' },
 ];
 
 const ANIMALS = [
-  { Art: Turtle, pct: 100, title: 'Sea turtles', text: 'All 7 species' },
-  { Art: Whale, pct: 66, title: 'Marine mammals', text: '81 of 123 species, such as whales and seals' },
-  { Art: Seabird, pct: 50, title: 'Seabirds', text: '203 of 406 species' },
+  { pct: 100, title: 'Sea turtles', text: 'All 7 species' },
+  { pct: 66, title: 'Marine mammals', text: '81 of 123 species, such as whales and seals' },
+  { pct: 50, title: 'Seabirds', text: '203 of 406 species' },
 ];
 
 export default function ProblemData() {
   return (
-    <section id="problem" className="sec dark">
-      <div className="w data-stack">
-        <div className="split split-wide">
-          <div className="split-art">
-            <HundredBottles />
-          </div>
-          <div className="split-copy">
-            <h2>If the world’s plastic waste were 100 bottles</h2>
-            <p className="lead data-intro">Only nine would be recycled.</p>
-            {FATES.map((f) => (
-              <div className="fate" key={f.title}>
-                <div className="fate-n" style={{ color: f.color }}>
-                  {f.n}
-                </div>
-                <div>
-                  <h3>{f.title}</h3>
-                  <p>{f.text}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
+    <section className="sec">
+      <div className="w">
+        <h2 data-lines="" className="wide">
+          If the world’s plastic waste were 100 bottles, <em>only nine</em> would be recycled.
+        </h2>
+        <ul className="fates">
+          {FATES.map((f, i) => (
+            <li key={f.key} className={`fate fate-${f.key}`} style={{ '--n': f.n }}>
+              <span className="fate-bar" aria-hidden="true" data-grow={i * 0.25} />
+              <span className="fate-n">
+                <Count value={f.n} />
+              </span>
+              <h3>{f.title}</h3>
+              <p>{f.text}</p>
+            </li>
+          ))}
+        </ul>
 
         <div className="animals">
+          <figure>
+            <div className="frame" data-drift="">
+              <img
+                src="/home/river.webp"
+                width="1600"
+                height="900"
+                loading="lazy"
+                alt="Plastic bottles piled beside a fast river"
+              />
+            </div>
+            <figcaption>Plastic waste beside a river. Stock photo.</figcaption>
+          </figure>
           <div>
-            <h2 className="narrow">Sea animals pay for it</h2>
-            <p className="lead animals-intro">Share of species found tangled in plastic and other sea litter, or eating it.</p>
-          </div>
-          <div className="animal-grid">
-            {ANIMALS.map(({ Art, pct, title, text }) => (
-              <div key={title}>
-                <Art />
-                <div className="animal-bar">
-                  <div style={{ width: `${pct}%` }} />
-                </div>
-                <div className="animal-pct">{pct}%</div>
-                <h3>{title}</h3>
-                <p>{text}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <div className="pk">
-          <div className="pk-n">86%</div>
-          <div className="pk-copy">
-            <h2>of Pakistan’s plastic waste isn’t managed properly</h2>
-            <p className="lead">That is out of nearly 2 million tonnes a year. IHYA starts with one bin on one campus.</p>
+            <h2 data-lines="">
+              Sea animals <em>pay for it</em>
+            </h2>
+            <p>Share of species found tangled in plastic and other sea litter, or eating it.</p>
+            <ul className="animal-list">
+              {ANIMALS.map((a) => (
+                <li key={a.title}>
+                  <div>
+                    <h3>{a.title}</h3>
+                    <p>{a.text}</p>
+                  </div>
+                  <span className="animal-pct">
+                    <Count value={a.pct} suffix="%" />
+                  </span>
+                  <span className="animal-bar" aria-hidden="true">
+                    <span style={{ width: `${a.pct}%` }} data-grow="0" />
+                  </span>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
 

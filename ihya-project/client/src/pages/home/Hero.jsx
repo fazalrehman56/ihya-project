@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
-import { HeroBottle } from '../../components/art/HomeArt.jsx';
 import { getSessionNow } from '../../services/api.js';
+import CapButton from './CapButton.jsx';
+import Marquee from './Marquee.jsx';
 
 const NAV = [
   ['#problem', 'The problem'],
@@ -27,35 +28,44 @@ export default function Hero() {
           ))}
         </nav>
         {user ? (
-          <Link className="btn btn-sm btn-line-cream" to={user.home}>
+          <Link className="btn btn-sm btn-line" to={user.home}>
             Open app
           </Link>
         ) : (
-          <Link className="btn btn-sm btn-line-cream" to="/signin">
+          <Link className="btn btn-sm btn-line" to="/signin">
             Sign in
           </Link>
         )}
       </header>
-      <div id="top" className="w hero-body">
-        <div className="hero-copy">
-          <h1>
-            Drop a bottle.
-            <br />
-            Earn points.
-          </h1>
-          <p className="hero-sub">Return empty PET bottles on campus, get canteen rewards, and see where they go.</p>
-          <div className="hero-actions">
-            <Link className="btn btn-pink" to={user ? user.home : '/signin?mode=signup'}>
-              Start earning
-            </Link>
-            <a className="btn btn-line-cream" href="#how">
-              See how it works
-            </a>
+
+      <div id="top" className="hero-stage">
+        <h1 className="visually-hidden">Drop a bottle. Earn points.</h1>
+        <Marquee className="hero-words" words={['Drop a bottle', 'Earn points']} />
+        <div className="hero-bottle">
+          <div className="hero-tilt">
+            <img
+              src="/home/bottle.webp"
+              width="2000"
+              height="1125"
+              alt="An empty IHYA bottle floating in the sky with pink thread looped around it"
+              fetchPriority="high"
+            />
           </div>
         </div>
-        <div className="hero-art-wrap">
-          <HeroBottle />
-        </div>
+      </div>
+
+      <p className="w hero-sub hero-ui">
+        <span>Return empty PET bottles on campus, get canteen rewards, and see where they go.</span>
+      </p>
+      <div className="w hero-foot hero-ui">
+        <CapButton />
+        <a className="scroll-down" href="#problem">
+          Scroll down
+          <svg viewBox="0 0 40 40" aria-hidden="true">
+            <circle cx="20" cy="20" r="19" />
+            <path d="M20 12v16m-6-6 6 6 6-6" />
+          </svg>
+        </a>
       </div>
     </div>
   );

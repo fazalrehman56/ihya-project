@@ -18,12 +18,12 @@ const QUESTIONS = [
 
 export default function Faq() {
   return (
-    <section id="faq" className="sec sec-no-top">
-      <div className="w faq">
-        <h2>Good questions</h2>
-        <div className="faq-list">
+    <section id="faq" className="sec sec-tight">
+      <div className="w">
+        <div className="faq">
+          <h2 data-lines="">Good questions</h2>
           {QUESTIONS.map((item, i) => (
-            <details key={item.q} open={i === 0}>
+            <details key={item.q} name="faq" open={i === 0}>
               <summary>{item.q}</summary>
               <p>{item.a}</p>
             </details>

@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { sendMessage } from '../../services/api.js';
 
 const STARTERS = {
@@ -6,6 +7,33 @@ const STARTERS = {
   brand: 'Hi, I am from a brand and would like to know more about sponsoring IHYA bins and rewards.',
   partner: 'Hi, I am a collector or recycler and would like to work with IHYA.',
 };
+
+const LINKS = [
+  {
+    title: 'IHYA',
+    links: [
+      ['#problem', 'The problem'],
+      ['#how', 'How it works'],
+      ['#impact', 'Impact'],
+    ],
+  },
+  {
+    title: 'Students',
+    links: [
+      ['/signin?mode=signup', 'Start earning'],
+      ['#rewards', 'Rewards'],
+      ['#faq', 'FAQ'],
+    ],
+  },
+  {
+    title: 'Partners',
+    links: [
+      ['#partners', 'Put a bin on campus'],
+      ['#contact', 'Contact'],
+      ['/signin', 'Sign in'],
+    ],
+  },
+];
 
 const EMPTY = { name: '', email: '', message: '' };
 
@@ -35,7 +63,9 @@ export default function Contact({ topic }) {
     try {
       await sendMessage(form);
       setStatus('sent');
-      setNotice(`Thanks, ${form.name.trim()}. Your message is saved in this demo. It is not sent to anyone, so no one will reply.`);
+      setNotice(
+        `Thanks, ${form.name.trim()}. Your message is saved in this demo. It is not sent to anyone, so no one will reply.`,
+      );
       setForm(EMPTY);
       setErrors({});
     } catch (err) {
@@ -66,28 +96,52 @@ export default function Contact({ topic }) {
   );
 
   return (
-    <footer id="contact" className="contact">
-      <div className="w contact-body">
-        <div className="contact-copy">
-          <h2>Got an empty bottle or a question?</h2>
-          <p className="lead">Tell us what you need. This demo saves your message.</p>
-        </div>
-        <form className="contact-form" onSubmit={submit} noValidate>
-          {field('name', 'Name', { type: 'text', autoComplete: 'name' })}
-          {field('email', 'Email', { type: 'email', autoComplete: 'email' })}
-          {field('message', 'Message', { rows: 4 }, 'textarea')}
-          <button className="btn btn-pink" type="submit" disabled={status === 'sending'}>
-            {status === 'sending' ? 'Sending…' : 'Send message'}
-          </button>
-          <div aria-live="polite">
-            {notice && <p className={`form-notice ${status === 'sent' ? 'is-ok' : 'is-bad'}`}>{notice}</p>}
+    <>
+      <section id="contact" className="contact dark">
+        <div className="w contact-body">
+          <div className="contact-copy">
+            <h2 data-lines="">
+              Got an empty bottle <em>or a question?</em>
+            </h2>
+            <p>Tell us what you need. This demo saves your message.</p>
           </div>
-        </form>
-      </div>
-      <div className="w footer-note">A student marketing project from Karachi.</div>
-      <div className="footer-word" aria-hidden="true">
-        IHYA
-      </div>
-    </footer>
+          <form className="contact-form" onSubmit={submit} noValidate>
+            {field('name', 'Name', { type: 'text', autoComplete: 'name' })}
+            {field('email', 'Email', { type: 'email', autoComplete: 'email' })}
+            {field('message', 'Message', { rows: 4 }, 'textarea')}
+            <button className="btn btn-pink" type="submit" disabled={status === 'sending'}>
+              {status === 'sending' ? 'Sending…' : 'Send message'}
+            </button>
+            <div aria-live="polite">
+              {notice && <p className={`form-notice ${status === 'sent' ? 'is-ok' : 'is-bad'}`}>{notice}</p>}
+            </div>
+          </form>
+        </div>
+      </section>
+      <footer className="footer">
+        <div className="w footer-grid">
+          <p className="wordmark">
+            IHYA <span lang="ur">احیا</span>
+          </p>
+          {LINKS.map((group) => (
+            <nav key={group.title} aria-label={group.title}>
+              <h3>{group.title}</h3>
+              {group.links.map(([href, label]) =>
+                href.startsWith('#') ? (
+                  <a key={label} href={href}>
+                    {label}
+                  </a>
+                ) : (
+                  <Link key={label} to={href}>
+                    {label}
+                  </Link>
+                ),
+              )}
+            </nav>
+          ))}
+        </div>
+        <p className="w footer-note">A student marketing project from Karachi. Demo data, not a real service.</p>
+      </footer>
+    </>
   );
 }
